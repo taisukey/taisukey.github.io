@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>taisukey — small open tools</title>
+<meta name="description" content="Taisuke Yanase (taisukey) — small open-source tools for engineering and making.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{
+    --ink:#151516; --paper:#f7f7f8; --line:#e8e8ea; --muted:#6d6d72;
+    --keifu:#e6c200; --chatmap:#10b981;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:72px 24px 56px}
+  header{margin-bottom:56px}
+  h1{font-size:40px;font-weight:700;letter-spacing:.01em;line-height:1.2}
+  .who{margin-top:10px;font-size:15px}
+  .who .en{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  h2{font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--muted);
+    text-transform:uppercase;margin:44px 0 6px}
+  .row{display:flex;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .row:first-of-type{border-top:1px solid var(--line)}
+  .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--ink)}
+  .dot.keifu{background:var(--keifu);box-shadow:inset 0 0 0 1px rgba(21,21,22,.25)}
+  .dot.chatmap{background:var(--chatmap)}
+  .body{flex:1;min-width:0}
+  .name{font-size:17px;font-weight:700}
+  .name a{color:var(--ink);text-decoration:none}
+  .name a:hover{text-decoration:underline}
+  .desc{font-size:14px;margin-top:2px}
+  .desc .en{color:var(--muted);font-size:13px;display:block}
+  .links{margin-top:6px;font-size:13px}
+  .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);
+    padding-bottom:1px;margin-right:16px;white-space:nowrap}
+  .links a:hover{opacity:.55}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+  footer a{color:var(--ink);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  @media (max-width:520px){ .wrap{padding:48px 20px 40px} h1{font-size:32px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>taisukey</h1>
+    <p class="who">柳瀬大輔 — エンジニアリングとものづくりのための、小さなオープンソースの道具を作っています。
+      <span class="en">Taisuke Yanase — I build small open-source tools for engineering and making. Based in Japan.</span>
+    </p>
+  </header>
+
+  <h2>Projects</h2>
+
+  <div class="row">
+    <span class="dot keifu"></span>
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/keifu/">keifu（系譜）</a></p>
+      <p class="desc">ノードとエッジのデータを、グラフ／カード／ツリーの3つの見せ方に変える小さなライブラリ。依存なし・単一ファイル。
+        <span class="en">A zero-dependency, single-file viewer that turns nodes/edges JSON into graph / cards / tree views.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/keifu/">Live demo</a>
+        <a href="https://github.com/taisukey/keifu">GitHub</a>
+        <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot keifu"></span>
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/keifu-3d/">keifu-3d</a></p>
+      <p class="desc">keifu の系譜データを 3D で眺める実験ビューア。時間軸の再生と、血統レンズつき。
+        <span class="en">An experimental 3D viewer for keifu lineage data, built on three.js alone.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/keifu-3d/">Live demo</a>
+        <a href="https://github.com/taisukey/keifu-3d">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot chatmap"></span>
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/chat-map/">chat-map</a></p>
+      <p class="desc">チャットのスレッドを、系図のようなグラフと年表で地図にする道具。
+        <span class="en">Map your chat threads as a graph × historic timeline — branches, handovers, recurring deliveries.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/chat-map/">Sample maps</a>
+        <a href="https://github.com/taisukey/chat-map">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot"></span>
+    <div class="body">
+      <p class="name"><a href="https://github.com/taisukey/skill-hub">skill-hub</a></p>
+      <p class="desc">GitHub のスターから絞り込んだ、エージェントスキルのカタログと導入 CLI。
+        <span class="en">Agent Skills catalog filtered from my GitHub stars, with a CLI to install skills.</span></p>
+      <p class="links">
+        <a href="https://github.com/taisukey/skill-hub">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot"></span>
+    <div class="body">
+      <p class="name"><a href="https://github.com/taisukey/tabrelay">tabrelay</a></p>
+      <p class="desc">読んでいるページを自分のエージェントへ手渡す、Alfred ワークフロー。
+        <span class="en">TabRelay — hand the page you are reading to your agent. An Alfred workflow for Brave, Chrome and Chromium.</span></p>
+      <p class="links">
+        <a href="https://github.com/taisukey/tabrelay">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <h2>Elsewhere</h2>
+  <div class="row">
+    <span class="dot"></span>
+    <div class="body">
+      <p class="name"><a href="https://studiotico.com/">Studio Tico</a></p>
+      <p class="desc">仕事の窓口はこちら。
+        <span class="en">My studio — consulting and small software, built to order.</span></p>
+      <p class="links">
+        <a href="https://studiotico.com/">studiotico.com</a>
+        <a href="https://github.com/taisukey">GitHub profile</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/sponsors/taisukey">GitHub Sponsors</a>
+    <a href="https://ko-fi.com/taisukey">Ko-fi</a>
+    <span>© 2026 Taisuke Yanase</span>
+  </footer>
+
+</div>
+</body>
+</html>
