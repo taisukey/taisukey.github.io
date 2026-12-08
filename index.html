@@ -6,9 +6,17 @@
 <title>taisukey — small open tools</title>
 <meta name="description" content="Taisuke Yanase (taisukey) — small open-source tools for engineering and making.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151516">
+<script>
+  try { var t = localStorage.getItem("stico-theme"); if (t === "light" || t === "dark") document.documentElement.style.colorScheme = t; } catch (e) {}
+</script>
 <style>
   :root{
-    --ink:#151516; --paper:#f7f7f8; --line:#e8e8ea; --muted:#6d6d72;
+    color-scheme: light dark;
+    --ink:light-dark(#151516, #f7f7f8); --paper:light-dark(#f7f7f8, #151516);
+    --line:light-dark(#e8e8ea, #333338); --muted:light-dark(#6d6d72, #a1a1a6);
     --keifu:#e6c200; --chatmap:#10b981;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -16,6 +24,11 @@
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,"Helvetica Neue",Arial,sans-serif;
     line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:680px;margin:0 auto;padding:72px 24px 56px}
+  .topbar{display:flex;margin:-40px 0 28px}
+  .themebtn{margin-left:auto;background:none;border:0;padding:10px 8px;min-height:36px;
+    color:var(--muted);cursor:pointer;display:inline-flex;align-items:center}
+  .themebtn:hover{color:var(--ink)}
+  .themebtn svg{width:15px;height:15px;display:block}
   header{margin-bottom:56px}
   h1{font-size:40px;font-weight:700;letter-spacing:.01em;line-height:1.2}
   .who{margin-top:10px;font-size:15px}
@@ -46,6 +59,10 @@
 </head>
 <body>
 <div class="wrap">
+
+  <div class="topbar">
+    <button type="button" class="themebtn" id="themeBtn" hidden aria-pressed="false" aria-label="テーマを切り替える" title="テーマを切り替える"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
 
   <header>
     <h1>taisukey</h1>
@@ -86,12 +103,12 @@
   <div class="row">
     <span class="dot chatmap"></span>
     <div class="body">
-      <p class="name"><a href="https://taisukey.github.io/chat-map/">chat-map</a></p>
+      <p class="name"><a href="https://taisukey.github.io/chatmap/">chat-map</a></p>
       <p class="desc">チャットのスレッドを、系図のようなグラフと年表で地図にする道具。
         <span class="en">Map your chat threads as a graph × historic timeline — branches, handovers, recurring deliveries.</span></p>
       <p class="links">
-        <a href="https://taisukey.github.io/chat-map/">Sample maps</a>
-        <a href="https://github.com/taisukey/chat-map">GitHub</a>
+        <a href="https://taisukey.github.io/chatmap/">Sample maps</a>
+        <a href="https://github.com/taisukey/chatmap">GitHub</a>
       </p>
     </div>
   </div>
@@ -141,5 +158,34 @@
   </footer>
 
 </div>
+<script>
+  (function () {
+    var btn = document.getElementById("themeBtn");
+    if (!btn) return;
+    var ok = false;
+    try { ok = window.CSS && CSS.supports && CSS.supports("color", "light-dark(black, white)"); } catch (e) {}
+    if (!ok) return;
+    btn.hidden = false;
+    var LABEL = { ja: "テーマを切り替える", en: "Toggle color theme" };
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    function saved() { try { var t = localStorage.getItem("stico-theme"); return t === "light" || t === "dark" ? t : null; } catch (e) { return null; } }
+    function effective() { return saved() || (mq.matches ? "dark" : "light"); }
+    function paint() {
+      var dark = effective() === "dark";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      var lang = document.documentElement.lang || "ja";
+      var s = LABEL[lang] || LABEL.ja;
+      btn.setAttribute("aria-label", s); btn.setAttribute("title", s);
+    }
+    btn.addEventListener("click", function () {
+      var next = effective() === "dark" ? "light" : "dark";
+      document.documentElement.style.colorScheme = next;
+      try { localStorage.setItem("stico-theme", next); } catch (e) {}
+      paint();
+    });
+    if (mq.addEventListener) mq.addEventListener("change", paint);
+    paint();
+  })();
+</script>
 </body>
 </html>
