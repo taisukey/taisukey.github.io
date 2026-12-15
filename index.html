@@ -21,15 +21,15 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--paper);color:var(--ink);
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,"Helvetica Neue",Arial,sans-serif;
-    line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:680px;margin:0;padding:72px 48px 56px}
-  .themerow{display:flex;margin:-36px 0 8px}
-  .themebtn{background:none;border:0;padding:10px 8px;min-height:36px;
+    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace;
+    font-size:13px;line-height:22px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0;padding:40px}
+  .themerow{display:flex;margin:26px 0 4px}
+  .themebtn{margin-left:auto;background:none;border:0;padding:10px 8px;min-height:36px;
     color:var(--muted);cursor:pointer;display:inline-flex;align-items:center}
   .themebtn:hover{color:var(--ink)}
   .themebtn svg{width:15px;height:15px;display:block}
-  header{margin-bottom:56px}
+  header{margin-bottom:0}
   h1{font-size:40px;font-weight:700;letter-spacing:.01em;line-height:1.2}
   .tagline{margin-top:8px;font-size:15px;color:var(--muted);
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:1.7em}
@@ -43,32 +43,32 @@
   .lockup .wordcol{display:flex;flex-direction:column;gap:2px}
   .lockup .tagline{margin-top:0;font-size:13px;font-weight:400}
   
-  .practice{margin-top:14px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
-  .who{margin-top:10px;font-size:15px}
-  .who .en{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+  .practice{margin-top:14px;color:var(--muted)}
+  .who{margin-top:10px}
+  .who .en{color:var(--muted);font-size:12px;display:block;margin-top:2px}
   h2{font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--muted);
-    text-transform:uppercase;margin:44px 0 6px}
-  .row{display:flex;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+    text-transform:uppercase;margin:36px 0 6px}
+  .row{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
   .row:first-of-type{border-top:1px solid var(--line)}
-  .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:10px;background:var(--ink)}
+  .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--ink)}
   .dot.keifu{background:var(--keifu);box-shadow:inset 0 0 0 1px rgba(21,21,22,.25)}
   .dot.chatmap{background:var(--chatmap)}
   .body{flex:1;min-width:0}
-  .name{font-size:17px;font-weight:700}
+  .name{font-size:15px;font-weight:700}
   .name a{color:var(--ink);text-decoration:none}
   .name a:hover{text-decoration:underline}
-  .desc{font-size:14px;margin-top:2px}
-  .desc .en{color:var(--muted);font-size:13px;display:block}
-  .links{margin-top:6px;font-size:13px}
+  .desc{margin-top:2px}
+  .desc .en{color:var(--muted);font-size:12px;display:block}
+  .links{margin-top:6px;font-size:12px}
   .links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);
     padding-bottom:1px;margin-right:16px;white-space:nowrap}
   .links a:hover{opacity:.55}
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
-    font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
   footer a{color:var(--ink);text-decoration:none}
   footer a:hover{text-decoration:underline}
   @media (max-width:560px){ .lockup .mark svg{height:44px} }
-  @media (max-width:520px){ .wrap{padding:48px 20px 40px} h1{font-size:32px} }
+  @media (max-width:520px){ .wrap{padding:24px 20px} }
 </style>
 </head>
 <body>
@@ -93,8 +93,8 @@
     <span class="dot keifu"></span>
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/keifu/">keifu（系譜）</a></p>
-      <p class="desc">ノードとエッジのデータを、グラフ／カード／ツリーの3つの見せ方に変える小さなライブラリ。依存なし・単一ファイル。
-        <span class="en">A zero-dependency, single-file viewer that turns nodes/edges JSON into graph / cards / tree views.</span></p>
+      <p class="desc">ノードとエッジのデータを、グラフ／カード／ツリー／マトリクスの4つの見せ方に変える小さなライブラリ。依存なし・単一ファイル。
+        <span class="en">A zero-dependency, single-file viewer that turns nodes/edges JSON into graph / cards / tree / matrix views.</span></p>
       <p class="links">
         <a href="https://taisukey.github.io/keifu/">Live demo</a>
         <a href="https://github.com/taisukey/keifu">GitHub</a>
@@ -112,6 +112,34 @@
       <p class="links">
         <a href="https://taisukey.github.io/keifu-3d/">Live demo</a>
         <a href="https://github.com/taisukey/keifu-3d">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot keifu"></span>
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/holon/">holon</a></p>
+      <p class="desc">部品のツリーを、どの部品も全体にして潜って調べる小さなビューア。BOM の行も CSV もそのまま渡せる。依存なし・単一ファイル。
+        <span class="en">A tree explorer where any part becomes the whole — BOM rows and CSV in as they are. Zero dependencies, one file.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/holon/">Live demo</a>
+        <a href="https://github.com/taisukey/holon">GitHub</a>
+        <a href="https://www.npmjs.com/package/@taisukey/holon">npm</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="dot keifu"></span>
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/ohgi/">ohgi</a></p>
+      <p class="desc">ツリーの構成を一瞥する扇（サンバースト）と帯（アイシクル）のビューア。渡せば、扇に開く。依存なし・単一ファイル。
+        <span class="en">A sunburst &amp; icicle viewer for the composition of a tree — pass it a tree, it opens as a fan. Zero dependencies, one file.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/ohgi/">Live demo</a>
+        <a href="https://github.com/taisukey/ohgi">GitHub</a>
+        <a href="https://www.npmjs.com/package/@taisukey/ohgi">npm</a>
       </p>
     </div>
   </div>
