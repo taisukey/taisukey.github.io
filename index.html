@@ -54,6 +54,7 @@
   .dot.keifu{background:var(--keifu);box-shadow:inset 0 0 0 1px rgba(21,21,22,.25)}
   .dot.chatmap{background:var(--chatmap)}
   .appicon{flex:none;width:34px;height:34px;border-radius:9px;margin-top:1px;display:block}
+  .row picture{flex:none;line-height:0}
   .body{flex:1;min-width:0}
   .name{font-size:15px;font-weight:700}
   .name a{color:var(--ink);text-decoration:none}
@@ -99,7 +100,7 @@
   <h2>Projects</h2>
 
   <div class="row">
-    <span class="dot keifu"></span>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taisukey/keifu/main/docs/logo-dark.svg"><img class="appicon" src="https://raw.githubusercontent.com/taisukey/keifu/main/docs/logo-light.svg" alt="keifu logo" width="34" height="34"></picture>
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/keifu/">keifu（系譜）</a></p>
       <p class="desc">ノードとエッジのデータを、グラフ／カード／ツリー／マトリクスの4つの見せ方に変える小さなライブラリ。依存なし・単一ファイル。
@@ -113,7 +114,7 @@
   </div>
 
   <div class="row">
-    <span class="dot keifu"></span>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taisukey/keifu-3d/main/logo-dark.svg"><img class="appicon" src="https://raw.githubusercontent.com/taisukey/keifu-3d/main/logo-light.svg" alt="keifu-3d logo" width="34" height="34"></picture>
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/keifu-3d/">keifu-3d</a></p>
       <p class="desc">keifu の系譜データを 3D で眺める実験ビューア。時間軸の再生と、血統レンズつき。
@@ -126,7 +127,7 @@
   </div>
 
   <div class="row">
-    <span class="dot keifu"></span>
+    <img class="appicon" src="https://raw.githubusercontent.com/taisukey/holon/main/logo-proto/D3_appicon.svg" alt="holon app icon" width="34" height="34">
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/holon/">holon</a></p>
       <p class="desc">部品のツリーを、どの部品も全体にして潜って調べる小さなビューア。BOM の行も CSV もそのまま渡せる。依存なし・単一ファイル。
@@ -140,7 +141,7 @@
   </div>
 
   <div class="row">
-    <span class="dot keifu"></span>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taisukey/ohgi/main/assets/logo-b-fan-dark.svg"><img class="appicon" src="https://raw.githubusercontent.com/taisukey/ohgi/main/assets/logo-b-fan.svg" alt="ohgi logo" width="34" height="34"></picture>
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/ohgi/">ohgi</a></p>
       <p class="desc">ツリーの構成を一瞥する扇（サンバースト）と帯（アイシクル）のビューア。渡せば、扇に開く。依存なし・単一ファイル。
@@ -179,7 +180,7 @@
   </div>
 
   <div class="row">
-    <span class="dot chatmap"></span>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/taisukey/chatmap/main/docs/images/logo-dark.svg"><img class="appicon" src="https://raw.githubusercontent.com/taisukey/chatmap/main/docs/images/logo-light.svg" alt="chatmap logo" width="34" height="34"></picture>
     <div class="body">
       <p class="name"><a href="https://taisukey.github.io/chatmap/">chatmap</a></p>
       <p class="desc">チャットのスレッドを、系図のようなグラフと年表で地図にする道具。
