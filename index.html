@@ -81,6 +81,73 @@
   footer .ckglyph svg{width:11px;height:11px;display:block}
   @media (max-width:560px){ .lockup .mark svg{height:44px} }
   @media (max-width:520px){ .wrap{padding:24px 20px} }
+  /* ---------- Site tree (ported from the Studio Tico LP) ---------- */
+      .treebox { border: 1px solid var(--line); margin: 26px 0 8px; }
+      .treebar {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        padding: 8px 12px; border-bottom: 1px solid var(--line);
+      }
+      .treebar .path { font-weight: 700; }
+      .treebar .tools { margin-left: auto; display: flex; gap: 2px; }
+      .treebar .tools button {
+        background: none; border: 0; color: var(--muted); cursor: pointer;
+        padding: 8px 8px; min-height: 36px; font-size: 12px; line-height: 1; white-space: nowrap;
+      }
+      .treebar .tools button:hover { color: #000; background: #ffff00; }
+      .tree { padding: 10px 12px 12px; overflow-x: hidden; }
+      .tree ul { list-style: none; margin: 0; padding: 0; }
+      .tree ul ul {
+        margin-left: 10px; padding-left: 16px;
+        border-left: 1px solid var(--line);
+      }
+      .tree li { margin: 0; padding: 0; }
+      .trow {
+        display: flex; align-items: center; gap: 7px;
+        min-height: 36px; padding: 4px 6px; margin: 0 -6px;
+        cursor: pointer; user-select: none; white-space: nowrap;
+      }
+      .trow:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+      .trow .tw {
+        flex: none; width: 14px; text-align: center; color: var(--muted);
+        font-size: 11px;
+      }
+      .trow .kind { flex: none; color: var(--muted); font-size: 11px; width: 30px; }
+      .trow.folder .name { font-weight: 700; }
+      .trow .count {
+        color: var(--muted); font-size: 11px;
+        border: 1px solid var(--line); padding: 0 6px; line-height: 18px;
+      }
+      .trow a { text-decoration: none; }
+      .trow a:hover { background: #ffff00; color: #000; }
+      .kids { display: block; }
+      li.folded > .kids { display: none; }
+      li.folded > .trow .count { display: inline-block; }
+      .trow .count { display: none; }
+      .treehint { padding: 0 12px 10px; color: var(--muted); font-size: 12px; }
+      .treecredit { padding: 0 12px 10px; font-size: 11px; }
+      .treebar .tools button[aria-pressed="true"] { color: var(--paper); background: var(--ink); font-weight: 700; }
+      .graphview { padding: 8px 6px 4px; position: relative; }
+      .gzoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
+      .gzoom button { font: inherit; width: 28px; height: 28px; line-height: 1; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
+      .gzoom button:disabled { opacity: .35; cursor: default; }
+      .graphview svg { display: block; width: 100%; height: auto; touch-action: none; }
+      .gedge { stroke: var(--line); stroke-width: 1; }
+      .gnode { cursor: pointer; }
+      .gnode circle { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+      .gnode.dir circle { fill: var(--ink); stroke: var(--ink); }
+      .gnode:hover circle { stroke: var(--ink); stroke-width: 2.2; }
+      .gnode text { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+      .gnode.dir text { font-weight: 700; }
+      .cardsview[hidden] { display: none; }
+      .cardsview { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; padding: 10px 12px 12px; }
+      .gcard { border: 1px solid var(--line); padding: 8px 10px; }
+      .gcard.file { cursor: pointer; }
+      .gcard.file:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+      .gcard .kind { color: var(--muted); font-size: 11px; }
+      .gcard .name { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+      .gcard .to { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .tree a{color:var(--ink)}
+      .treecredit a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -98,6 +165,32 @@
   <div class="themerow">
     <button type="button" class="themebtn" id="themeBtn" hidden aria-pressed="false" aria-label="テーマを切り替える" title="テーマを切り替える"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
+
+  <div class="treebox">
+        <div class="treebar">
+          <span class="path">taisukey.github.io/</span>
+          <span class="muted">サイトツリー</span>
+          <span class="tools">
+            <button type="button" id="viewTree" aria-pressed="true">ツリー</button>
+            <button type="button" id="viewGraph" aria-pressed="false">グラフ</button>
+            <button type="button" id="viewCards" aria-pressed="false">カード</button>
+          </span>
+        </div>
+        <div class="tree" id="tree" role="tree" aria-label="Site tree">
+          <ul>
+            <li class="tnode" role="treeitem" aria-expanded="true">
+              <div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><span class="name">taisukey.github.io/</span><span class="count"></span></div>
+              <ul class="kids">
+<li class="tnode" role="treeitem" aria-expanded="true"><div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><span class="name">keifu/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/guide.html">guide.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/edit.html">edit.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-parts.html">sample-parts.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-genryu.html">sample-genryu.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">recipes/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/recipes/">index.html</a></div></li></ul></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">holon/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">ohgi/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">chatmap/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/">index.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">examples/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/examples/">index.html</a></div></li></ul></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html">sample-quote-drawer.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">keifu-3d/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/proto3d2.html">proto3d2.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">keifu-tui/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-tui/sample-meeting.html">sample-meeting.html</a></div></li></ul></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="graphview" id="graphview" hidden><div class="gzoom"><button type="button" id="gzIn" aria-label="拡大" title="拡大">+</button><button type="button" id="gzOut" aria-label="縮小" title="縮小" disabled>−</button></div></div>
+        <div class="cardsview" id="cardsview" hidden></div>
+        <div class="treehint">どの見せ方でも、ファイルを押すとそのページへ跳びます。</div>
+        <div class="treecredit muted">描画 — 自作ライブラリ <a href="https://github.com/taisukey/keifu" target="_blank" rel="noopener">keifu（系譜）</a></div>
+      </div>
 
   <h2>Projects</h2>
 
@@ -337,6 +430,336 @@
     var h = document.querySelector("header");
     if (h) h.addEventListener("mouseenter", type);
   })();
+</script>
+<script>
+/* ---------- Tree folding ---------- */
+      function refreshCounts() {
+        var nodes = document.querySelectorAll("#tree li.tnode");
+        for (var i = 0; i < nodes.length; i++) {
+          var kids = nodes[i].querySelector(":scope > .kids");
+          var badge = nodes[i].querySelector(":scope > .trow .count");
+          if (kids && badge) badge.textContent = "+" + kids.children.length;
+        }
+      }
+      function setNode(li, folded) {
+        li.classList.toggle("folded", folded);
+        li.setAttribute("aria-expanded", folded ? "false" : "true");
+        var tw = li.querySelector(":scope > .trow .tw");
+        if (tw) tw.textContent = folded ? "▸" : "▾";
+      }
+      var toggles = document.querySelectorAll("#tree [data-toggle]");
+      for (var t = 0; t < toggles.length; t++) {
+        toggles[t].addEventListener("click", function () {
+          var li = this.parentElement;
+          setNode(li, !li.classList.contains("folded"));
+        });
+      }
+      refreshCounts();
+</script>
+<script>
+/* ===== Site tree: graph / cards views (same data, three views) ===== */
+      (function () {
+        var NODES = [
+          { id: "root", name: "taisukey.github.io/", kind: "dir", parent: null },
+          { id: "keifu", name: "keifu/", kind: "dir", parent: "root" },
+          { id: "holon", name: "holon/", kind: "dir", parent: "root" },
+          { id: "ohgi", name: "ohgi/", kind: "dir", parent: "root" },
+          { id: "chatmap", name: "chatmap/", kind: "dir", parent: "root" },
+          { id: "keifu3d", name: "keifu-3d/", kind: "dir", parent: "root" },
+          { id: "keifutui", name: "keifu-tui/", kind: "dir", parent: "root" },
+          { id: "k_index", name: "index.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/" },
+          { id: "k_guide", name: "guide.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/guide.html" },
+          { id: "k_demo", name: "demo.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/demo.html" },
+          { id: "k_play", name: "playground.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/playground.html" },
+          { id: "k_edit", name: "edit.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/edit.html" },
+          { id: "k_parts", name: "sample-parts.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/sample-parts.html" },
+          { id: "k_genryu", name: "sample-genryu.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/sample-genryu.html" },
+          { id: "recipes", name: "recipes/", kind: "dir", parent: "keifu" },
+          { id: "r_index", name: "index.html", kind: "txt", parent: "recipes", jump: "https://taisukey.github.io/keifu/recipes/" },
+          { id: "h_index", name: "index.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/" },
+          { id: "h_demo", name: "demo.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/demo.html" },
+          { id: "h_play", name: "playground.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/playground.html" },
+          { id: "h_photo", name: "demo-photo.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/demo-photo.html" },
+          { id: "h_meet", name: "sample-meeting.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/sample-meeting.html" },
+          { id: "o_index", name: "index.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/" },
+          { id: "o_demo", name: "demo.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/demo.html" },
+          { id: "o_play", name: "playground.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/playground.html" },
+          { id: "o_photo", name: "demo-photo.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/demo-photo.html" },
+          { id: "o_meet", name: "sample-meeting.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/sample-meeting.html" },
+          { id: "c_index", name: "index.html", kind: "txt", parent: "chatmap", jump: "https://taisukey.github.io/chatmap/" },
+          { id: "examples", name: "examples/", kind: "dir", parent: "chatmap" },
+          { id: "e_index", name: "index.html", kind: "txt", parent: "examples", jump: "https://taisukey.github.io/chatmap/examples/" },
+          { id: "c_quote", name: "sample-quote-drawer.html", kind: "txt", parent: "chatmap", jump: "https://taisukey.github.io/chatmap/sample-quote-drawer.html" },
+          { id: "d_index", name: "index.html", kind: "txt", parent: "keifu3d", jump: "https://taisukey.github.io/keifu-3d/" },
+          { id: "d_proto", name: "proto3d2.html", kind: "txt", parent: "keifu3d", jump: "https://taisukey.github.io/keifu-3d/proto3d2.html" },
+          { id: "t_meet", name: "sample-meeting.html", kind: "txt", parent: "keifutui", jump: "https://taisukey.github.io/keifu-tui/sample-meeting.html" }
+        ];
+        var byId = {};
+        NODES.forEach(function (n) { byId[n.id] = n; });
+
+        function jumpTo(node) {
+          var links = document.querySelectorAll("#tree a[data-jump]");
+          for (var i = 0; i < links.length; i++) {
+            if (links[i].textContent === node.name && links[i].getAttribute("href") === node.jump) {
+              links[i].click();
+              return;
+            }
+          }
+        }
+
+        /* ----- cards view ----- */
+        var cardsBuilt = false;
+        function buildCards() {
+          if (cardsBuilt) return;
+          cardsBuilt = true;
+          var box = document.getElementById("cardsview");
+          NODES.forEach(function (n) {
+            var d = document.createElement("div");
+            d.className = "gcard" + (n.jump ? " file" : "");
+            var k = document.createElement("div"); k.className = "kind"; k.textContent = n.kind;
+            var nm = document.createElement("div"); nm.className = "name"; nm.textContent = n.name;
+            d.appendChild(k); d.appendChild(nm);
+            if (n.jump) {
+              var to = document.createElement("div"); to.className = "to"; to.textContent = "→ " + n.jump;
+              d.appendChild(to);
+              d.addEventListener("click", function () { jumpTo(n); });
+            }
+            box.appendChild(d);
+          });
+        }
+
+        /* ----- graph view ----- */
+        var W = 640, H = 430, graphBuilt = false, raf = null;
+        var START = {
+          root: [320, 40], keifu: [110, 150], holon: [255, 150], ohgi: [400, 150], chatmap: [540, 150],
+          keifu3d: [548, 118], keifutui: [600, 205],
+          k_index: [40, 250], k_guide: [95, 300], k_demo: [150, 250], k_play: [60, 350], k_edit: [150, 350],
+          k_parts: [210, 300], k_genryu: [215, 360], recipes: [110, 410], r_index: [40, 410],
+          h_index: [255, 250], h_demo: [215, 320], h_play: [300, 320], h_photo: [255, 390], h_meet: [330, 260],
+          o_index: [400, 250], o_demo: [360, 320], o_play: [445, 320], o_photo: [400, 390], o_meet: [480, 260],
+          c_index: [545, 250], examples: [590, 320], e_index: [545, 390], c_quote: [490, 330],
+          d_index: [498, 55], d_proto: [592, 55], t_meet: [612, 295]
+        };
+        NODES.forEach(function (n) {
+          var st = START[n.id];
+          n.x = st ? st[0] : W / 2; n.y = st ? st[1] : H / 2;
+          n.vx = 0; n.vy = 0;
+          n.r = n.parent === null ? 8 : (n.kind === "dir" ? 6.5 : 4.5);
+        });
+        var svgNS = "http://www.w3.org/2000/svg";
+        var edgeEls = [], nodeEls = [];
+        function buildGraph() {
+          if (graphBuilt) return;
+          graphBuilt = true;
+          var box = document.getElementById("graphview");
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+          svg.setAttribute("role", "img");
+          var VB = { x: 0, y: 0, w: W };
+          function vbH() { return VB.w * H / W; }
+          function applyVB() { svg.setAttribute("viewBox", VB.x + " " + VB.y + " " + VB.w + " " + vbH()); }
+          function syncZoomBtns() {
+            var zi = document.getElementById("gzIn"), zo = document.getElementById("gzOut");
+            if (zi) zi.disabled = VB.w <= W / 6 + 0.01;
+            if (zo) zo.disabled = VB.w >= W - 0.01;
+          }
+          function zoomAt(cx, cy, f) {
+            var nw = Math.min(W, Math.max(W / 6, VB.w * f)), sc = nw / VB.w;
+            VB.x = cx - (cx - VB.x) * sc; VB.y = cy - (cy - VB.y) * sc; VB.w = nw;
+            VB.x = Math.min(Math.max(VB.x, 0), W - VB.w);
+            VB.y = Math.min(Math.max(VB.y, 0), H - vbH());
+            applyVB(); syncZoomBtns();
+          }
+          var gzInB = document.getElementById("gzIn"), gzOutB = document.getElementById("gzOut");
+          if (gzInB) gzInB.addEventListener("click", function () { zoomAt(VB.x + VB.w / 2, VB.y + vbH() / 2, 0.8); });
+          if (gzOutB) gzOutB.addEventListener("click", function () { zoomAt(VB.x + VB.w / 2, VB.y + vbH() / 2, 1.25); });
+          syncZoomBtns();
+          NODES.forEach(function (n) {
+            if (!n.parent) return;
+            var ln = document.createElementNS(svgNS, "line");
+            ln.setAttribute("class", "gedge");
+            svg.appendChild(ln);
+            edgeEls.push({ el: ln, a: byId[n.parent], b: n });
+          });
+          NODES.forEach(function (n) {
+            var g = document.createElementNS(svgNS, "g");
+            g.setAttribute("class", "gnode" + (n.kind === "dir" ? " dir" : ""));
+            var c = document.createElementNS(svgNS, "circle");
+            c.setAttribute("r", n.r);
+            var t = document.createElementNS(svgNS, "text");
+            t.textContent = n.name;
+            g.appendChild(c); g.appendChild(t);
+            svg.appendChild(g);
+            nodeEls.push({ el: g, c: c, t: t, n: n });
+            attachDrag(g, n, svg);
+          });
+          box.appendChild(svg);
+          draw();
+        }
+        function draw() {
+          edgeEls.forEach(function (e) {
+            e.el.setAttribute("x1", e.a.x); e.el.setAttribute("y1", e.a.y);
+            e.el.setAttribute("x2", e.b.x); e.el.setAttribute("y2", e.b.y);
+          });
+          nodeEls.forEach(function (o) {
+            o.c.setAttribute("cx", o.n.x); o.c.setAttribute("cy", o.n.y);
+            o.t.setAttribute("x", o.n.x); o.t.setAttribute("y", o.n.y + o.n.r + 13);
+          });
+        }
+        function tick() {
+          var i, j, a, b, dx, dy, d2, f;
+          for (i = 0; i < NODES.length; i++) {
+            a = NODES[i];
+            for (j = i + 1; j < NODES.length; j++) {
+              b = NODES[j];
+              dx = a.x - b.x; dy = a.y - b.y;
+              d2 = dx * dx + dy * dy || 1;
+              f = 3800 / d2;
+              var d = Math.sqrt(d2), ux = dx / d, uy = dy / d;
+              a.vx += ux * f; a.vy += uy * f;
+              b.vx -= ux * f; b.vy -= uy * f;
+            }
+          }
+          NODES.forEach(function (n) {
+            if (n.parent) {
+              var p = byId[n.parent];
+              dx = p.x - n.x; dy = p.y - n.y;
+              var dd = Math.sqrt(dx * dx + dy * dy) || 1;
+              var rest = n.kind === "dir" ? 122 : 100;
+              var stretch = (dd - rest) / dd;
+              n.vx += dx * stretch * 0.03; n.vy += dy * stretch * 0.03;
+              p.vx -= dx * stretch * 0.03; p.vy -= dy * stretch * 0.03;
+            }
+            n.vx += (W / 2 - n.x) * 0.0032;
+            n.vy += (H / 2 - n.y) * 0.0032;
+            if (n.kind === "txt") n.vy += 0.12;
+          });
+          var maxv = 0;
+          NODES.forEach(function (n) {
+            if (n.drag) { n.vx = 0; n.vy = 0; return; }
+            if (n.parent === null) { n.vx = 0; n.vy = 0; return; }
+            n.vx *= 0.86; n.vy *= 0.86;
+            if (Math.abs(n.vx) < 0.02) n.vx = 0;
+            if (Math.abs(n.vy) < 0.02) n.vy = 0;
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 46) { n.x = 46; n.vx = 0; } else if (n.x > W - 46) { n.x = W - 46; n.vx = 0; }
+            if (n.y < 18) { n.y = 18; n.vy = 0; } else if (n.y > H - 26) { n.y = H - 26; n.vy = 0; }
+            maxv = Math.max(maxv, Math.abs(n.vx) + Math.abs(n.vy));
+          });
+          draw();
+          if (maxv > 0.03) { raf = requestAnimationFrame(tick); }
+          else { raf = null; }
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+        /* ----- pointer bridge for browsers without Pointer Events (e.g. iOS 9 Safari) -----
+           Inactive where Pointer Events exist. Touch/mouse input on a node is
+           translated into the pointer events attachDrag() listens for.
+           Touches that start on the graph background are left alone, so the
+           page still scrolls; touches on a node drag the node. */
+        if (!window.PointerEvent) {
+          if (!Element.prototype.setPointerCapture) { Element.prototype.setPointerCapture = function () {}; }
+          if (!Element.prototype.releasePointerCapture) { Element.prototype.releasePointerCapture = function () {}; }
+          (function () {
+            var dragG = null, lastTouchEnd = 0;
+            function findNode(el) {
+              while (el && el !== document) {
+                var c = el.getAttribute ? (el.getAttribute("class") || "") : "";
+                if ((" " + c + " ").indexOf(" gnode ") >= 0) return el;
+                el = el.parentNode;
+              }
+              return null;
+            }
+            function fire(g, type, x, y) {
+              var ev = document.createEvent("Event");
+              ev.initEvent(type, true, true);
+              ev.clientX = x; ev.clientY = y; ev.pointerId = 1; ev.pointerType = "touch"; ev.isPrimary = true;
+              g.dispatchEvent(ev);
+            }
+            var view = document.getElementById("graphview");
+            view.addEventListener("touchstart", function (e) {
+              if (dragG || e.touches.length !== 1) return;
+              var g = findNode(e.target);
+              if (!g) return;
+              dragG = g;
+              var t = e.touches[0];
+              fire(g, "pointerdown", t.clientX, t.clientY);
+              e.preventDefault();
+            }, false);
+            document.addEventListener("touchmove", function (e) {
+              if (!dragG) return;
+              var t = e.touches[0];
+              fire(dragG, "pointermove", t.clientX, t.clientY);
+              e.preventDefault();
+            }, false);
+            function endTouch(e) {
+              if (!dragG) return;
+              var t = (e.changedTouches && e.changedTouches[0]) || { clientX: 0, clientY: 0 };
+              fire(dragG, "pointerup", t.clientX, t.clientY);
+              dragG = null;
+              lastTouchEnd = Date.now();
+            }
+            document.addEventListener("touchend", endTouch, false);
+            document.addEventListener("touchcancel", endTouch, false);
+            view.addEventListener("mousedown", function (e) {
+              if (dragG || Date.now() - lastTouchEnd < 600) return;
+              var g = findNode(e.target);
+              if (!g) return;
+              dragG = g;
+              fire(g, "pointerdown", e.clientX, e.clientY);
+            }, false);
+            document.addEventListener("mousemove", function (e) {
+              if (dragG) fire(dragG, "pointermove", e.clientX, e.clientY);
+            }, false);
+            document.addEventListener("mouseup", function (e) {
+              if (!dragG) return;
+              fire(dragG, "pointerup", e.clientX, e.clientY);
+              dragG = null;
+            }, false);
+          })();
+        }
+
+        function attachDrag(g, n, svg) {
+          var moved = 0, sx = 0, sy = 0;
+          g.addEventListener("pointerdown", function (e) {
+            n.drag = true; moved = 0; sx = e.clientX; sy = e.clientY;
+            g.setPointerCapture(e.pointerId);
+            kick();
+          });
+          g.addEventListener("pointermove", function (e) {
+            if (!n.drag) return;
+            moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
+            var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+            var loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+            n.x = loc.x; n.y = loc.y;
+            draw(); kick();
+          });
+          g.addEventListener("pointerup", function () {
+            n.drag = false;
+            if (moved < 5 && n.jump) jumpTo(n);
+            kick();
+          });
+        }
+
+        /* ----- view switching ----- */
+        var hint = document.querySelector(".treehint");
+        var views = {
+          tree: { el: document.getElementById("tree"), btn: document.getElementById("viewTree"), hint: "どの見せ方でも、ファイルを押すとそのページへ跳びます。" },
+          graph: { el: document.getElementById("graphview"), btn: document.getElementById("viewGraph"), hint: "ノードは引いて動かせます。押すとそのページへ跳びます。" },
+          cards: { el: document.getElementById("cardsview"), btn: document.getElementById("viewCards"), hint: "どの見せ方でも、ファイルを押すとそのページへ跳びます。" }
+        };
+        function setView(mode) {
+          Object.keys(views).forEach(function (k) {
+            views[k].el.hidden = k !== mode;
+            views[k].btn.setAttribute("aria-pressed", k === mode ? "true" : "false");
+          });
+          hint.textContent = views[mode].hint;
+          if (mode === "graph") { buildGraph(); kick(); }
+          if (mode === "cards") buildCards();
+        }
+        views.tree.btn.addEventListener("click", function () { setView("tree"); });
+        views.graph.btn.addEventListener("click", function () { setView("graph"); });
+        views.cards.btn.addEventListener("click", function () { setView("cards"); });
+      })();
 </script>
 </body>
 </html>
