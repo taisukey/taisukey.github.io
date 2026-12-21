@@ -150,6 +150,18 @@
       .gcard .to { overflow-wrap: anywhere; }
       .tree a{color:var(--ink)}
       .treecredit a{color:var(--ink)}
+
+  /* Motion: rows rise in quietly on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes pt-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .row { animation: pt-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+    .row:nth-of-type(2) { animation-delay: .03s; }
+    .row:nth-of-type(3) { animation-delay: .06s; }
+    .row:nth-of-type(4) { animation-delay: .09s; }
+    .row:nth-of-type(5) { animation-delay: .12s; }
+    .row:nth-of-type(6) { animation-delay: .15s; }
+    .row:nth-of-type(n+7) { animation-delay: .18s; }
+  }
 </style>
 </head>
 <body>
