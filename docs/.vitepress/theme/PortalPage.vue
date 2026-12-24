@@ -382,7 +382,8 @@ onMounted(() => {
 })
 </script>
 <template>
-<div class="wrap">
+<!-- Portal links point at sibling GitHub Pages sites, which are outside this VitePress route map. vp-raw keeps the router from intercepting them. -->
+<div class="wrap vp-raw">
 
 
   <header>
