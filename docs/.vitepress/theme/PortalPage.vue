@@ -520,6 +520,19 @@ onMounted(() => {
   </div>
 
   <div class="row">
+    <img class="appicon" src="https://raw.githubusercontent.com/taisukey/keifu-balloon/main/assets/icon.png" alt="keifu-balloon icon" width="34" height="34">
+    <div class="body">
+      <p class="name"><a href="https://taisukey.github.io/keifu-balloon/">keifu-balloon</a></p>
+      <p class="desc">keifu の表現層。会議の文字起こしを、話者と沈黙ごと、吹き出しで再生する試作。
+        <span class="en">The keifu family's expression layer — a prototype that plays a meeting transcript back as speech balloons, speakers and silences included.</span></p>
+      <p class="links">
+        <a href="https://taisukey.github.io/keifu-balloon/">Live demo</a>
+        <a href="https://github.com/taisukey/keifu-balloon">GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="row">
     <img class="appicon" src="https://raw.githubusercontent.com/taisukey/keifu-mcp/main/assets/icon.png" alt="keifu-mcp icon" width="34" height="34">
     <div class="body">
       <p class="name"><a href="https://github.com/taisukey/keifu-mcp">keifu-mcp</a></p>
