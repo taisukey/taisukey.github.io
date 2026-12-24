@@ -432,7 +432,7 @@ onMounted(() => {
       <p class="desc">ノードとエッジのデータを、グラフ／カード／ツリー／マトリクスの4つの見せ方に変える小さなライブラリ。依存なし・単一ファイル。
         <span class="en">A zero-dependency, single-file viewer that turns nodes/edges JSON into graph / cards / tree / matrix views.</span></p>
       <p class="links">
-        <a href="https://taisukey.github.io/keifu/">Live demo</a>
+        <a href="https://taisukey.github.io/keifu/demo.html">Live demo</a>
         <a href="https://github.com/taisukey/keifu">GitHub</a>
         <a href="https://www.npmjs.com/package/@taisukey/keifu">npm</a>
       </p>
@@ -446,7 +446,7 @@ onMounted(() => {
       <p class="desc">keifu の系譜データを 3D で眺める実験ビューア。時間軸の再生と、血統レンズつき。
         <span class="en">An experimental 3D viewer for keifu lineage data, built on three.js alone.</span></p>
       <p class="links">
-        <a href="https://taisukey.github.io/keifu-3d/">Live demo</a>
+        <a href="https://taisukey.github.io/keifu-3d/proto3d2.html">Live demo</a>
         <a href="https://github.com/taisukey/keifu-3d">GitHub</a>
       </p>
     </div>
@@ -472,7 +472,7 @@ onMounted(() => {
       <p class="desc">部品のツリーを、どの部品も全体にして潜って調べる小さなビューア。BOM の行も CSV もそのまま渡せる。依存なし・単一ファイル。
         <span class="en">A tree explorer where any part becomes the whole — BOM rows and CSV in as they are. Zero dependencies, one file.</span></p>
       <p class="links">
-        <a href="https://taisukey.github.io/holon/">Live demo</a>
+        <a href="https://taisukey.github.io/holon/demo.html">Live demo</a>
         <a href="https://github.com/taisukey/holon">GitHub</a>
         <a href="https://www.npmjs.com/package/@taisukey/holon">npm</a>
       </p>
@@ -486,7 +486,7 @@ onMounted(() => {
       <p class="desc">ツリーの構成を一瞥する扇（サンバースト）と帯（アイシクル）のビューア。渡せば、扇に開く。依存なし・単一ファイル。
         <span class="en">A sunburst &amp; icicle viewer for the composition of a tree — pass it a tree, it opens as a fan. Zero dependencies, one file.</span></p>
       <p class="links">
-        <a href="https://taisukey.github.io/ohgi/">Live demo</a>
+        <a href="https://taisukey.github.io/ohgi/demo.html">Live demo</a>
         <a href="https://github.com/taisukey/ohgi">GitHub</a>
         <a href="https://www.npmjs.com/package/@taisukey/ohgi">npm</a>
       </p>
