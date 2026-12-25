@@ -67,9 +67,19 @@ onMounted(() => {
       }
       var toggles = document.querySelectorAll("#tree [data-toggle]");
       for (var t = 0; t < toggles.length; t++) {
-        toggles[t].addEventListener("click", function () {
+        toggles[t].addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("a")) return;
           var li = this.parentElement;
           setNode(li, !li.classList.contains("folded"));
+        });
+      }
+      var flinks = document.querySelectorAll("#tree a[data-fjump]");
+      for (var ft = 0; ft < flinks.length; ft++) {
+        flinks[ft].addEventListener("click", function (e) {
+          if (this.getAttribute("data-fjump") === "top") {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         });
       }
       refreshCounts();
@@ -78,13 +88,13 @@ onMounted(() => {
 /* ===== Site tree: graph / cards views (same data, three views) ===== */
       (function () {
         var NODES = [
-          { id: "root", name: "taisukey.github.io/", kind: "dir", parent: null },
-          { id: "keifu", name: "keifu/", kind: "dir", parent: "root" },
-          { id: "holon", name: "holon/", kind: "dir", parent: "root" },
-          { id: "ohgi", name: "ohgi/", kind: "dir", parent: "root" },
-          { id: "chatmap", name: "chatmap/", kind: "dir", parent: "root" },
-          { id: "keifu3d", name: "keifu-3d/", kind: "dir", parent: "root" },
-          { id: "keifutui", name: "keifu-tui/", kind: "dir", parent: "root" },
+          { id: "root", name: "taisukey.github.io/", kind: "dir", parent: null, fjump: "top" },
+          { id: "keifu", name: "keifu/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/keifu/" },
+          { id: "holon", name: "holon/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/holon/" },
+          { id: "ohgi", name: "ohgi/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/ohgi/" },
+          { id: "chatmap", name: "chatmap/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/chatmap/" },
+          { id: "keifu3d", name: "keifu-3d/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/keifu-3d/" },
+          { id: "keifutui", name: "keifu-tui/", kind: "dir", parent: "root", fjump: "https://taisukey.github.io/keifu-tui/" },
           { id: "k_index", name: "index.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/" },
           { id: "k_guide", name: "guide.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/guide.html" },
           { id: "k_demo", name: "demo.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/demo.html" },
@@ -93,7 +103,7 @@ onMounted(() => {
           { id: "k_parts", name: "sample-parts.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/sample-parts.html" },
           { id: "k_genryu", name: "sample-genryu.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/sample-genryu.html" },
           { id: "k_sitetree", name: "sample-site-tree.html", kind: "txt", parent: "keifu", jump: "https://taisukey.github.io/keifu/sample-site-tree.html" },
-          { id: "recipes", name: "recipes/", kind: "dir", parent: "keifu" },
+          { id: "recipes", name: "recipes/", kind: "dir", parent: "keifu", fjump: "https://taisukey.github.io/keifu/recipes/" },
           { id: "r_index", name: "index.html", kind: "txt", parent: "recipes", jump: "https://taisukey.github.io/keifu/recipes/" },
           { id: "h_index", name: "index.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/" },
           { id: "h_demo", name: "demo.html", kind: "txt", parent: "holon", jump: "https://taisukey.github.io/holon/demo.html" },
@@ -106,7 +116,7 @@ onMounted(() => {
           { id: "o_photo", name: "demo-photo.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/demo-photo.html" },
           { id: "o_meet", name: "sample-meeting.html", kind: "txt", parent: "ohgi", jump: "https://taisukey.github.io/ohgi/sample-meeting.html" },
           { id: "c_index", name: "index.html", kind: "txt", parent: "chatmap", jump: "https://taisukey.github.io/chatmap/" },
-          { id: "examples", name: "examples/", kind: "dir", parent: "chatmap" },
+          { id: "examples", name: "examples/", kind: "dir", parent: "chatmap", fjump: "https://taisukey.github.io/chatmap/examples/" },
           { id: "e_index", name: "index.html", kind: "txt", parent: "examples", jump: "https://taisukey.github.io/chatmap/examples/" },
           { id: "c_quote", name: "sample-quote-drawer.html", kind: "txt", parent: "chatmap", jump: "https://taisukey.github.io/chatmap/sample-quote-drawer.html" },
           { id: "d_index", name: "index.html", kind: "txt", parent: "keifu3d", jump: "https://taisukey.github.io/keifu-3d/" },
@@ -125,6 +135,12 @@ onMounted(() => {
               return;
             }
           }
+          if (node.jump) window.location.href = node.jump;
+        }
+
+        function jumpFolder(node) {
+          if (node.fjump === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+          if (node.fjump) window.location.href = node.fjump;
         }
 
         /* ----- cards view ----- */
@@ -135,7 +151,7 @@ onMounted(() => {
           var box = document.getElementById("cardsview");
           NODES.forEach(function (n) {
             var d = document.createElement("div");
-            d.className = "gcard" + (n.jump ? " file" : "");
+            d.className = "gcard" + (n.jump ? " file" : (n.fjump ? " dir" : ""));
             var k = document.createElement("div"); k.className = "kind"; k.textContent = n.kind;
             var nm = document.createElement("div"); nm.className = "name"; nm.textContent = n.name;
             d.appendChild(k); d.appendChild(nm);
@@ -143,6 +159,10 @@ onMounted(() => {
               var to = document.createElement("div"); to.className = "to"; to.textContent = "→ " + n.jump;
               d.appendChild(to);
               d.addEventListener("click", function () { jumpTo(n); });
+            } else if (n.fjump) {
+              var to2 = document.createElement("div"); to2.className = "to"; to2.textContent = "→ " + (n.fjump === "top" ? "top" : n.fjump);
+              d.appendChild(to2);
+              d.addEventListener("click", function () { jumpFolder(n); });
             }
             box.appendChild(d);
           });
@@ -355,7 +375,7 @@ onMounted(() => {
           });
           g.addEventListener("pointerup", function () {
             n.drag = false;
-            if (moved < 5 && n.jump) jumpTo(n);
+            if (moved < 5) { if (n.jump) jumpTo(n); else if (n.fjump) jumpFolder(n); }
             kick();
           });
         }
@@ -363,9 +383,9 @@ onMounted(() => {
         /* ----- view switching ----- */
         var hint = document.querySelector(".treehint");
         var views = {
-          tree: { el: document.getElementById("tree"), btn: document.getElementById("viewTree"), hint: "どの見せ方でも、ファイルを押すとそのページへ跳びます。" },
-          graph: { el: document.getElementById("graphview"), btn: document.getElementById("viewGraph"), hint: "ノードは引いて動かせます。押すとそのページへ跳びます。" },
-          cards: { el: document.getElementById("cardsview"), btn: document.getElementById("viewCards"), hint: "どの見せ方でも、ファイルを押すとそのページへ跳びます。" }
+          tree: { el: document.getElementById("tree"), btn: document.getElementById("viewTree"), hint: "どの見せ方でも、ファイルやフォルダを押すとそのページへ跳びます。" },
+          graph: { el: document.getElementById("graphview"), btn: document.getElementById("viewGraph"), hint: "ノードは引いて動かせます。ファイルやフォルダを押すとそのページへ跳びます。" },
+          cards: { el: document.getElementById("cardsview"), btn: document.getElementById("viewCards"), hint: "どの見せ方でも、ファイルやフォルダを押すとそのページへ跳びます。" }
         };
         function setView(mode) {
           Object.keys(views).forEach(function (k) {
@@ -412,16 +432,16 @@ onMounted(() => {
         <div class="tree" id="tree" role="tree" aria-label="Site tree">
           <ul>
             <li class="tnode" role="treeitem" aria-expanded="true">
-              <div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><span class="name">taisukey.github.io/</span><span class="count"></span></div>
+              <div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><a class="name" href="#" data-fjump="top">taisukey.github.io/</a><span class="count"></span></div>
               <ul class="kids">
-<li class="tnode" role="treeitem" aria-expanded="true"><div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><span class="name">keifu/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/guide.html">guide.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/edit.html">edit.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-parts.html">sample-parts.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-genryu.html">sample-genryu.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-site-tree.html">sample-site-tree.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">recipes/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/recipes/">index.html</a></div></li></ul></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">holon/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">ohgi/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">chatmap/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/">index.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">examples/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/examples/">index.html</a></div></li></ul></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html">sample-quote-drawer.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">keifu-3d/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/proto3d2.html">proto3d2.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><span class="name">keifu-tui/</span><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-tui/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-tui/sample-meeting.html">sample-meeting.html</a></div></li></ul></li>
+<li class="tnode" role="treeitem" aria-expanded="true"><div class="trow folder" data-toggle><span class="tw">▾</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/keifu/" data-fjump="https://taisukey.github.io/keifu/">keifu/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/guide.html">guide.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/edit.html">edit.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-parts.html">sample-parts.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-genryu.html">sample-genryu.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/sample-site-tree.html">sample-site-tree.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/keifu/recipes/" data-fjump="https://taisukey.github.io/keifu/recipes/">recipes/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu/recipes/">index.html</a></div></li></ul></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/holon/" data-fjump="https://taisukey.github.io/holon/">holon/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/holon/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/ohgi/" data-fjump="https://taisukey.github.io/ohgi/">ohgi/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo.html">demo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/playground.html">playground.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/demo-photo.html">demo-photo.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/ohgi/sample-meeting.html">sample-meeting.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/chatmap/" data-fjump="https://taisukey.github.io/chatmap/">chatmap/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/">index.html</a></div></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/chatmap/examples/" data-fjump="https://taisukey.github.io/chatmap/examples/">examples/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/examples/">index.html</a></div></li></ul></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/chatmap/sample-quote-drawer.html">sample-quote-drawer.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/keifu-3d/" data-fjump="https://taisukey.github.io/keifu-3d/">keifu-3d/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-3d/proto3d2.html">proto3d2.html</a></div></li></ul></li><li class="tnode folded" role="treeitem" aria-expanded="false"><div class="trow folder" data-toggle><span class="tw">▸</span><span class="kind">dir</span><a class="name" href="https://taisukey.github.io/keifu-tui/" data-fjump="https://taisukey.github.io/keifu-tui/">keifu-tui/</a><span class="count"></span></div><ul class="kids"><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-tui/">index.html</a></div></li><li><div class="trow"><span class="tw"></span><span class="kind">txt</span><a href="https://taisukey.github.io/keifu-tui/sample-meeting.html">sample-meeting.html</a></div></li></ul></li>
               </ul>
             </li>
           </ul>
         </div>
         <div class="graphview" id="graphview" hidden><div class="gzoom"><button type="button" id="gzIn" aria-label="拡大" title="拡大">+</button><button type="button" id="gzOut" aria-label="縮小" title="縮小" disabled>−</button></div></div>
         <div class="cardsview" id="cardsview" hidden></div>
-        <div class="treehint">どの見せ方でも、ファイルを押すとそのページへ跳びます。</div>
+        <div class="treehint">どの見せ方でも、ファイルやフォルダを押すとそのページへ跳びます。</div>
         <div class="treecredit muted">描画 — 自作ライブラリ <a href="https://github.com/taisukey/keifu" target="_blank" rel="noopener">keifu（系譜）</a></div>
       </div>
 
@@ -749,6 +769,8 @@ onMounted(() => {
       .gcard { border: 1px solid var(--line); padding: 8px 10px; }
       .gcard.file { cursor: pointer; }
       .gcard.file:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+      .gcard.dir { cursor: pointer; }
+      .gcard.dir:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
       .gcard .kind { color: var(--muted); font-size: 11px; }
       .gcard .name { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
       .gcard .to { color: var(--muted); font-size: 11px; margin-top: 2px; }
