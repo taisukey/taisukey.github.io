@@ -1,5 +1,5 @@
 ---
-description: Taisuke Yanase (taisukey) — small open-source tools for engineering and making.
+description: Studio Tico — open-source tools for engineering and making.
 ---
 
 <PortalPage />

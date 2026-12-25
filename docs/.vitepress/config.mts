@@ -10,9 +10,9 @@ export default defineConfig({
   // Markdown under public/ is verbatim cargo (it preserves the /README.md
   // URL), never a page source.
   srcExclude: ['public/**/*.md'],
-  title: 'Studio Tico — small open tools',
+  title: 'Studio Tico — open-source tools for engineering',
   description:
-    'Taisuke Yanase (taisukey) — small open-source tools for engineering and making.',
+    'Studio Tico — open-source tools for engineering and making.',
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
