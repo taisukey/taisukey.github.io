@@ -640,8 +640,12 @@ onMounted(() => {
 
 </template>
 <style>
-  /* Genuine globals only: the palette variables, the reset and the
-     page body. Everything else lives in the scoped block below. */
+  /* Genuine globals: the palette variables, the reset and the page
+     body. One more group lives here on purpose: the site-tree graph
+     and cards rules. Their elements are built at runtime by the
+     page's own script (createElement / createElementNS), so they
+     never carry the scoped-style attribute and scoped rules cannot
+     reach them. Everything else lives in the scoped block below. */
 :root{
     color-scheme: light dark;
     --ink:light-dark(#151516, #f7f7f8); --paper:light-dark(#f7f7f8, #151516);
@@ -652,6 +656,25 @@ onMounted(() => {
 body{background:var(--paper);color:var(--ink);
     font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Monaco,"Cascadia Mono",Consolas,"Liberation Mono","Hiragino Kaku Gothic ProN",monospace;
     font-size:13px;line-height:22px;-webkit-font-smoothing:antialiased}
+
+.graphview svg { display: block; width: 100%; height: auto; touch-action: none; }
+.gedge { stroke: var(--line); stroke-width: 1; }
+.gnode { cursor: pointer; }
+.gnode circle { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
+.gnode.dir circle { fill: var(--ink); stroke: var(--ink); }
+.gnode:hover circle { stroke: var(--ink); stroke-width: 2.2; }
+.gnode text { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.gnode.dir text { font-weight: 700; }
+.gcard { border: 1px solid var(--line); padding: 8px 10px; }
+.gcard.file { cursor: pointer; }
+.gcard.file:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gcard.dir { cursor: pointer; }
+.gcard.dir:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.gcard .kind { color: var(--muted); font-size: 11px; }
+.gcard .name { font-size: 15px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+.gcard .to { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.gcard { min-width: 0; }
+.gcard .to { overflow-wrap: anywhere; }
 </style>
 <style scoped>
   /* PortalPage component styles, scoped so they cannot leak into
@@ -750,26 +773,8 @@ li.folded > .trow .count { display: inline-block; }
 .gzoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 5; }
 .gzoom button { font: inherit; width: 28px; height: 28px; line-height: 1; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
 .gzoom button:disabled { opacity: .35; cursor: default; }
-.graphview svg { display: block; width: 100%; height: auto; touch-action: none; }
-.gedge { stroke: var(--line); stroke-width: 1; }
-.gnode { cursor: pointer; }
-.gnode circle { fill: var(--paper); stroke: var(--muted); stroke-width: 1.2; }
-.gnode.dir circle { fill: var(--ink); stroke: var(--ink); }
-.gnode:hover circle { stroke: var(--ink); stroke-width: 2.2; }
-.gnode text { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; fill: var(--ink); text-anchor: middle; pointer-events: none; }
-.gnode.dir text { font-weight: 700; }
 .cardsview[hidden] { display: none; }
 .cardsview { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; padding: 10px 12px 12px; }
-.gcard { border: 1px solid var(--line); padding: 8px 10px; }
-.gcard.file { cursor: pointer; }
-.gcard.file:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.gcard.dir { cursor: pointer; }
-.gcard.dir:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
-.gcard .kind { color: var(--muted); font-size: 11px; }
-.gcard .name { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
-.gcard .to { color: var(--muted); font-size: 11px; margin-top: 2px; }
-.gcard { min-width: 0; }
-.gcard .to { overflow-wrap: anywhere; }
 .tree a{color:var(--ink)}
 .treecredit a{color:var(--ink)}
 /* Motion: rows rise in quietly on load. */
