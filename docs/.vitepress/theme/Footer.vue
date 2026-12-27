@@ -11,3 +11,17 @@
         </div>
   </footer>
 </template>
+
+<style scoped>
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;line-height:22px;color:var(--muted)}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--ink)}
+footer .mark svg{height:26px;width:auto;display:block}
+footer .ficons{display:inline-flex;gap:15px;align-items:center}
+footer .ficons a{line-height:0}
+footer .ficons svg{width:17px;height:17px;display:block}
+footer .frow{display:flex;align-items:center;gap:12px;margin-top:9px}
+footer .frow:first-child{margin-top:0}
+footer .ckglyph{line-height:0;flex:none;margin-right:-7px}
+footer .ckglyph svg{width:11px;height:11px;display:block}
+</style>
