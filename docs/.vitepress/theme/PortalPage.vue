@@ -32,20 +32,6 @@ onMounted(() => {
 })
 onMounted(() => {
   (function () {
-    var btn = document.getElementById("chbarBtn");
-    var tree = document.getElementById("chbarTree");
-    var mark = document.getElementById("chbarMark");
-    if (!btn || !tree) return;
-    btn.addEventListener("click", function () {
-      var open = tree.hidden;
-      tree.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (mark) mark.textContent = open ? "\u25be" : "\u25b8";
-    });
-  })();
-})
-onMounted(() => {
-  (function () {
     var t = document.getElementById("typed");
     if (!t) return;
     var MSG = "makes small things better.", timer = null;
@@ -429,25 +415,6 @@ onMounted(() => {
     </p>
   </header>
 
-  <div class="chbar">
-    <nav class="chbar-strip" aria-label="keifu family">
-      <span class="chbar-cur" aria-current="page">Portal</span><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/keifu/">keifu</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/ohgi/">ohgi</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/holon/">holon</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/keifu-3d/">keifu-3d</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/keifu-tui/">keifu-tui</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/keifu-balloon/">keifu-balloon</a><span class="chbar-sep" aria-hidden="true"></span><a href="https://taisukey.github.io/chatmap/">chatmap</a>
-      <button type="button" class="chbar-toggle" id="chbarBtn" aria-expanded="false">目次 <span class="en">Contents</span> <span id="chbarMark" aria-hidden="true">▸</span></button>
-    </nav>
-    <div class="chbar-tree" id="chbarTree" hidden>
-      <div class="chbar-root"><span class="chbar-cur" aria-current="page">Portal</span></div>
-      <ul class="chbar-branches">
-        <li><a href="https://taisukey.github.io/keifu/">keifu</a></li>
-        <li><a href="https://taisukey.github.io/ohgi/">ohgi</a></li>
-        <li><a href="https://taisukey.github.io/holon/">holon</a></li>
-        <li><a href="https://taisukey.github.io/keifu-3d/">keifu-3d</a></li>
-        <li><a href="https://taisukey.github.io/keifu-tui/">keifu-tui</a></li>
-        <li><a href="https://taisukey.github.io/keifu-balloon/">keifu-balloon</a></li>
-        <li><a href="https://taisukey.github.io/chatmap/">chatmap</a></li>
-      </ul>
-    </div>
-  </div>
-
   <div class="themerow">
     <button type="button" class="themebtn" id="themeBtn" hidden aria-pressed="false" aria-label="テーマを切り替える" title="テーマを切り替える"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
@@ -740,27 +707,6 @@ onMounted(() => {
   footer .ckglyph svg{width:11px;height:11px;display:block}
   @media (max-width:560px){ .lockup .mark svg{height:44px} }
   @media (max-width:520px){ .wrap{padding:24px 20px} }
-  /* ---------- Family chapter bar ---------- */
-  .chbar{margin-top:22px;border-bottom:1px solid var(--line);padding-bottom:8px}
-  .chbar-strip{display:flex;flex-wrap:wrap;align-items:center}
-  .chbar-strip a{color:var(--muted);text-decoration:none}
-  .chbar-strip a:hover{color:var(--ink)}
-  .chbar-sep{flex:none;width:1px;height:10px;background:var(--line);margin:0 10px}
-  .chbar-cur{color:#e8a100;font-weight:600}
-  .chbar-toggle{margin-left:auto;flex:none;background:none;border:0;padding:0 0 0 16px;
-    font:inherit;color:var(--muted);cursor:pointer}
-  .chbar-toggle:hover{color:var(--ink)}
-  .chbar-toggle .en{font-size:12px}
-  .chbar-tree{padding-top:8px}
-  .chbar-tree a{color:var(--muted);text-decoration:none}
-  .chbar-tree a:hover{color:var(--ink)}
-  .chbar-root{position:relative}
-  .chbar-root::after{content:"";position:absolute;left:7px;top:100%;height:4px;border-left:1px solid var(--line)}
-  .chbar-branches{list-style:none;margin:4px 0 0 7px;padding:0 0 0 17px}
-  .chbar-branches li{position:relative}
-  .chbar-branches li::before{content:"";position:absolute;left:-17px;top:0;height:100%;border-left:1px solid var(--line)}
-  .chbar-branches li:last-child::before{height:12px}
-  .chbar-branches li::after{content:"";position:absolute;left:-17px;top:11px;width:13px;border-top:1px solid var(--line)}
   /* ---------- Site tree (ported from the Studio Tico LP) ---------- */
       .treebox { border: 1px solid var(--line); margin: 26px 0 8px; }
       .treebar {
